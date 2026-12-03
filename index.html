@@ -112,6 +112,7 @@ button{touch-action:manipulation}
 .btw{overflow:auto;max-height:560px;border:1px solid var(--soft);border-radius:5px}.bt thead th{position:sticky;top:0;background:var(--panel);z-index:1}
 .bt tbody tr{cursor:pointer}.bt tbody tr:hover td{background:#f6ecd6}.bt .ok{color:var(--go);font-weight:700}.bt .ng{color:var(--bad);font-weight:700}.bt .uk{color:var(--mute)}.bt .of{font-size:11px;color:#fff;background:var(--go);border-radius:3px;padding:0 4px;margin-left:4px}
 .legal{border-top:2px solid var(--line);padding-top:12px;font-size:13.5px;color:var(--mute);max-width:90ch}.legal h2{font:700 15px var(--disp);color:var(--ink);margin:8px 0 4px}.legal ul{margin:0 0 6px;padding-left:20px;display:grid;gap:3px}.legal a{color:var(--blue);overflow-wrap:anywhere}
+.h2nd{border-top:1px solid var(--soft);padding-top:10px;margin-top:4px!important}
 .mob{display:grid;gap:6px}.mob select{width:100%;border:1px solid var(--line);border-radius:5px;background:#fff;font-size:15px;padding:2px}.mob optgroup{color:var(--mute);font-style:normal}.mob option{color:var(--ink);padding:2px 4px}.mi{font-size:13px;color:var(--mute)}
 .fs1{display:grid;gap:3px;font-size:14px;color:var(--mute)}.fs1 input{padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:#fff;font-size:16px;width:100%}
 .tip{font-size:14px;background:#f3e7cc;border-radius:5px;padding:8px 10px;margin:0}
@@ -135,28 +136,31 @@ button{touch-action:manipulation}
 <p>皇家騎士團的 SP 與轉職等級，公告沒有寫明，這裡暫用 10／30／70／120 級與上述規則。楓葉祝福等需技能書的等級上限不列入限制。</p>
 <p>調整／新增技能的逐級數值取自官方公告頁（2026-11-25 核對）；少數標「≈」的項目官方只公布區間，為線性推算。「改版前」文字只供對照未改動的項目。「女皇的祝福」「精靈的祝福」不消耗 SP，因此不列。</p>
 <p>「改版前」版採用 JAMOX 模擬器 2026-10-29 的資料，不含本次公告的改動；遊戲內現已不適用。</p>
-<p>資料日期：現行版逐級數值 2026-11-25 核對官方公告；改版前資料為 JAMOX 2026-10-29 版。網站更新：2026-12-03。</p>
+<p>資料日期：現行版逐級數值 2026-11-25 核對官方公告；改版前資料為 JAMOX 2026-10-29 版。網站更新：2026-12-04。</p>
 <p>發現數值和遊戲內不同，或知道目前缺數值的技能（靈魂迅移、精神強力、幻體功），歡迎截遊戲畫面，傳給分享這個網頁給你的人。</p>
 <p>資料：<a href="https://artale.live/tw/patch-notes/cygnus-knights">Artale 官方更新公告</a>、<a href="https://jamox80.github.io/maplestory-skill-simulator/">JAMOX Artale 技能模擬器</a>（未改動的冒險家技能）。玩家自製工具，與營運商無關；遊戲圖示權利屬原權利人。</p></section>
 </div>
 <div class="pg" id="pg-acc" hidden>
 <div class="acc">
 <section class="card" aria-label="輸入">
-<h3>角色與怪物</h3>
-<div class="mob"><label class="fs1">選擇怪物（可輸入名稱搜尋）<input id="a-q" type="search" autocomplete="off" placeholder="例如：石巨人、白狼"></label>
-<select id="a-mob" size="7" aria-label="怪物清單"></select><span class="mi" id="a-mi"></span></div>
+<h3>① 你的角色</h3>
 <div class="ty2" id="aty" role="group" aria-label="攻擊類型"><button type="button" data-t="p">物理攻擊</button><button type="button" data-t="m">魔法攻擊</button></div>
 <div class="fs">
 <label>角色等級<input id="a-lv" type="number" min="1" max="200" inputmode="numeric"></label>
 <label id="a-acc-l">命中（能力值視窗）<input id="a-acc" type="number" min="0" max="9999" inputmode="numeric"></label>
 <label id="a-int-l" hidden>智力 INT（含裝備）<input id="a-int" type="number" min="4" max="9999" inputmode="numeric"></label>
 <label id="a-luk-l" hidden>幸運 LUK（含裝備）<input id="a-luk" type="number" min="4" max="9999" inputmode="numeric"></label>
+</div>
+<p class="tip" id="a-hint"></p>
+<h3 class="h2nd">② 選擇怪物</h3>
+<div class="mob"><label class="fs1">搜尋怪物名稱<input id="a-q" type="search" autocomplete="off" placeholder="例如：石巨人、白狼"></label>
+<select id="a-mob" size="7" aria-label="怪物清單"></select><span class="mi" id="a-mi"></span></div>
+<div class="fs">
 <label>怪物等級<input id="a-mlv" type="number" min="1" max="200" inputmode="numeric"></label>
 <label>怪物迴避<input id="a-av" type="number" min="0" max="9999" inputmode="numeric"></label>
 </div>
-<label id="a-f-l" class="fs1">圖鑑「命中需求」（可直接貼上，例如 4 + (0.133 × LV)）<input id="a-f" type="text" autocomplete="off" placeholder="貼上怪物圖鑑的命中需求"></label>
+<label id="a-f-l" class="fs1">或貼上圖鑑「命中需求」（例如 4 + (0.133 × LV)）<input id="a-f" type="text" autocomplete="off" placeholder="貼上怪物圖鑑的命中需求"></label>
 <p class="tip" id="a-fmsg" hidden></p>
-<p class="tip" id="a-hint"></p>
 </section>
 <section class="card" aria-live="polite" aria-label="結果">
 <h3>命中率</h3>
