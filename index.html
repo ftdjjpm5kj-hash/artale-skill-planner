@@ -113,6 +113,11 @@ button{touch-action:manipulation}
 .rg{display:flex;gap:6px;align-items:center}.rg input{width:72px;padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:#fff;font-size:16px}
 .ck{display:flex;gap:6px;align-items:center;font-size:14px;min-height:40px}.ck input{width:18px;height:18px}
 .btw{overflow:auto;max-height:560px;border:1px solid var(--soft);border-radius:5px}.bt thead th{position:sticky;top:0;background:var(--panel);z-index:1}
+/* 必中命中表：不換行，窄螢幕左右滑，怪物名固定在左 */
+.bt th,.bt td{white-space:nowrap}
+.bt th:first-child,.bt td:first-child{position:sticky;left:0;background:var(--panel);z-index:1}
+.bt thead th:first-child{z-index:2}
+@media(max-width:640px){.bt th,.bt td{padding:4px 5px;font-size:13px}}
 .bt tbody tr{cursor:pointer}.bt tbody tr:hover td{background:#f6ecd6}.bt .ok{color:var(--go);font-weight:700}.bt .ng{color:var(--bad);font-weight:700}.bt .uk{color:var(--mute)}.bt .of{font-size:11px;color:#fff;background:var(--go);border-radius:3px;padding:0 4px;margin-left:4px}
 .legal{border-top:2px solid var(--line);padding-top:12px;font-size:13.5px;color:var(--mute);max-width:90ch}.legal h2{font:700 15px var(--disp);color:var(--ink);margin:8px 0 4px}.legal ul{margin:0 0 6px;padding-left:20px;display:grid;gap:3px}.legal a{color:var(--blue);overflow-wrap:anywhere}
 .h2nd{border-top:1px solid var(--soft);padding-top:10px;margin-top:4px!important}
