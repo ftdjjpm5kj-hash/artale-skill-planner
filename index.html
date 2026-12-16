@@ -429,12 +429,15 @@ for(const k in JC){const j=JC[k],c=j.c;if(c===2){j.w=['wwand','wstaff'];j.m='i';
 // 祝福技能等級（全帳號共用，直接填遊戲顯示的等級）：冒險家「女皇的祝福」K.bq（＝皇家騎士團最高等級÷10）；皇家「精靈的祝福」K.bs（＝冒險家最高等級÷10）
 // 技能等級 ⌊等級÷10⌋，攻擊力 ⌊技能等級÷2⌋，魔力＝攻擊力×3（遊戲截圖 6／7／17／18 級核對）
 const RY=new Set(['soulmaster','flamewizard','windbreaker','nightwalker','striker']);
+const DW={hero:'w2sword',paladin:'w1sword',darkknight:'wspear'};  // 預設武器；其他職業取 JC.w 第一個
 let K={job:'darkknight',per:{},sel:'weapon'};try{Object.assign(K,JSON.parse(get('artale-atk'))||{})}catch(e){}
 // 舊版存的是角色等級（ry／adv），轉成祝福等級
 for(const[o,n]of[['ry','bq'],['adv','bs']])if(o in K){if(K[n]==null)K[n]=K[o]>20?Math.floor(K[o]/10):K[o];delete K[o]}
 const KS=()=>{put('artale-atk',JSON.stringify(K))};
 const SA={a:'攻擊',m:'魔攻',s:'力量',d:'敏捷',i:'智力',l:'幸運',c:'命中'},TK=Object.keys(SA);
 const kj=()=>{const k=K.job;if(!K.per[k])K.per[k]={lv:50,b:{s:4,d:4,i:4,l:4},eq:{},ml:null,cx:{}};const P=K.per[k];if(!P.cx)P.cx={};if(!P.sx)P.sx={};  // sx＝三曜淬鍊「目前能力值」
+ // 預設武器：每個職業只補一次（P.dw），之後卸下不會再自動裝回
+ if(!P.dw){if(!P.eq.weapon){const w=DW[k]||JC[k].w[0];P.eq.weapon={n:WN[w],t:w,st:{}}}P.dw=1}
  if(P.xa||P.xm){if(P.xa)P.cx.a=(P.cx.a||0)+P.xa;if(P.xm)P.cx.m=(P.cx.m||0)+P.xm}delete P.xa;delete P.xm;return P};
 const apTot=lv=>(lv-1)*5+9,apUsed=b=>['s','d','i','l'].reduce((a,x)=>a+b[x]-4,0);
 // 技能配點分頁存的配點代碼裡的技能等級（沒存則 0）
