@@ -127,7 +127,7 @@ button{touch-action:manipulation}
 .lt{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.lt th,.lt td{border-top:1px solid var(--soft);padding:4px 6px;text-align:right}.lt th:first-child,.lt td:first-child{text-align:left}.lt thead th{color:var(--mute);font-weight:600;border:0}.lt tr.me td{background:#f3e7cc;font-weight:700}
 /* 表攻計算分頁：仿遊戲「角色狀態」「角色資料」視窗 */
 .khd{display:grid;grid-template-columns:minmax(180px,280px) minmax(0,1fr);gap:8px 16px;align-items:end}.khd select{padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:#fff;font-size:16px;min-height:40px}
-.kw{display:grid;grid-template-columns:minmax(260px,3fr) minmax(370px,4fr) minmax(0,5fr);grid-template-rows:auto 1fr;grid-template-areas:"eq st mid" ". . mid";gap:14px;align-items:start}
+.kw{display:grid;grid-template-columns:minmax(260px,3fr) minmax(0,5fr) minmax(370px,4fr);grid-template-rows:auto 1fr;grid-template-areas:"eq mid st" ". mid .";gap:14px;align-items:start}
 /* 角色狀態與角色資料下緣切齊：兩者同列拉伸，裝備格依高度平分 7 列（不再固定正方形） */
 @media(min-width:761px){.kw>.k-eqw,.kw>.k-stw{align-self:stretch}.k-eqw{grid-template-rows:auto auto minmax(0,1fr)}.k-eqw .eqg{grid-template-rows:repeat(7,minmax(0,1fr));min-height:0}.k-eqw .slot,.k-eqw .cell{aspect-ratio:auto;min-height:0}}.kw>.k-eqw{grid-area:eq}.kw>.k-mid{grid-area:mid}.kw>.k-stw{grid-area:st}.kw>.gw{container-type:inline-size}
 .tw{overflow-x:auto;border:1px solid #9aabbd;border-radius:4px}.kt{border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums;min-width:100%}.kt th,.kt td{padding:2px 1px;border-bottom:1px solid #dbe3eb;text-align:center;white-space:nowrap}
@@ -159,8 +159,8 @@ button{touch-action:manipulation}
 .gbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#cfd9e3;border:1px solid #9aabbd;border-radius:4px;padding:6px;font-size:14px}.gbar label{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.gbar input{width:4em;padding:3px 5px;border:1px solid #9aabbd;border-radius:4px;background:#fff;font-size:16px}.gbar small{color:#55687b}
 .gbar button{background:linear-gradient(#e4ef9a,#b8c95a);border:1px solid #7d8c34;color:#223;font-weight:700;min-height:34px}.gbar button:hover:not(:disabled){background:#eef6b8}
 .kw .warn{color:#b0202d;font-size:13px;margin:0}.gfoot{font-size:12.5px;color:#55687b;margin:0}
-@media(max-width:1280px){.kw{grid-template-columns:minmax(260px,350px) minmax(0,1fr);grid-template-rows:auto auto;grid-template-areas:"eq st" "mid mid"}}
-@media(max-width:760px){.kw{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"eq" "st" "mid"}}
+@media(max-width:1280px){.kw{grid-template-columns:minmax(260px,350px) minmax(0,1fr);grid-template-rows:auto auto;grid-template-areas:"eq mid" "st st"}}
+@media(max-width:760px){.kw{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"eq" "mid" "st"}}
 @container (max-width:540px){.gcols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.khd{grid-template-columns:minmax(0,1fr)}.pages a{font-size:14px;padding:8px 2px}.slot small,.cell.x small{font-size:12px}.slot{font-size:10.5px}}
 /* 最新活動分頁：events.md → events.py */
@@ -239,11 +239,11 @@ button{touch-action:manipulation}
 </section>
 </div>
 <div class="pg" id="pg-atk" hidden>
-<section class="card"><nav class="jobs" id="k-jobs" aria-label="選擇職業"></nav><p class="mi" style="margin-top:10px">仿遊戲「角色狀態」與「角色資料」視窗。點裝備格填上裝備，右邊「裝備屬性」表輸入每件裝備的屬性，最下一排可自填其他加成；在角色資料設定等級與能力值，攻擊力範圍和魔法攻擊力即時算出。每個職業的設定分開存在這台裝置。</p></section>
+<section class="card"><nav class="jobs" id="k-jobs" aria-label="選擇職業"></nav><p class="mi" style="margin-top:10px">仿遊戲「角色狀態」與「角色資料」視窗。點裝備格填上裝備，在旁邊的「裝備屬性」表輸入每件裝備的屬性，最下面可另填其他加成與三曜淬鍊；在角色資料設定等級與能力值，攻擊力範圍和魔法攻擊力即時算出。每個職業的設定分開存在這台裝置。</p></section>
 <div class="kw">
 <section class="gw k-eqw" aria-label="角色狀態"><div class="gtt">角色狀態</div><div class="gtab"><span class="on">裝備</span><span>時裝</span></div><div class="eqg" id="k-eq"></div></section>
-<section class="gw k-stw" aria-label="角色資料"><div class="gtt">角色資料</div><div id="k-st"></div></section>
 <section class="gw k-mid" aria-label="裝備屬性"><div class="gtt">裝備屬性</div><div class="eqe" id="k-ed"></div><div class="eqe" id="k-tb"></div></section>
+<section class="gw k-stw" aria-label="角色資料"><div class="gtt">角色資料</div><div id="k-st"></div></section>
 </div>
 <section class="note">
 <p><b>攻擊力（表攻）</b>：最大 = (主屬性 × 武器係數（大） + 副屬性) × 總攻擊力 ÷ 100；最小 = (主屬性 × 武器係數（小） × 0.9 × 熟練度 + 副屬性) × 總攻擊力 ÷ 100。熟練度 = 10% + ⌈熟練技能等級 ÷ 2⌉ × 5%；四轉另計：黑騎士「暗之靈魂」再加 ⌈等級 ÷ 3⌉ × 5%（滿級 +20%），箭神／破風使者「弓術精通」、神射手「弩術精通」把熟練度提高到 60% + ⌈等級 ÷ 5⌉ × 5%（滿級 90%）並加攻擊力 ⌊等級 ÷ 3⌋。祝福：冒險家有「女皇的祝福」（看同帳號皇家騎士團最高等級），皇家騎士團有「精靈的祝福」（看冒險家最高等級）；技能等級 = ⌊等級 ÷ 10⌋，攻擊力 + ⌊技能等級 ÷ 2⌋，魔力 + 攻擊力 × 3（依遊戲內 6、7、17、18 級的說明核對）。盜賊的副屬性為力量＋敏捷。總攻擊力含飛鏢、子彈、箭矢的攻擊力。</p>
