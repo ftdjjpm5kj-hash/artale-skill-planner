@@ -239,7 +239,7 @@ button{touch-action:manipulation}
 </section>
 </div>
 <div class="pg" id="pg-atk" hidden>
-<section class="card"><div class="khd"><label class="fs1">職業<select id="k-job"></select></label><p class="mi">仿遊戲「角色狀態」與「角色資料」視窗。點裝備格填上裝備，右邊「裝備屬性」表輸入每件裝備的屬性，最下一排可自填其他加成；在角色資料設定等級與能力值，攻擊力範圍和魔法攻擊力即時算出。每個職業的設定分開存在這台裝置。</p></div></section>
+<section class="card"><nav class="jobs" id="k-jobs" aria-label="選擇職業"></nav><p class="mi" style="margin-top:10px">仿遊戲「角色狀態」與「角色資料」視窗。點裝備格填上裝備，右邊「裝備屬性」表輸入每件裝備的屬性，最下一排可自填其他加成；在角色資料設定等級與能力值，攻擊力範圍和魔法攻擊力即時算出。每個職業的設定分開存在這台裝置。</p></section>
 <div class="kw">
 <section class="gw k-eqw" aria-label="角色狀態"><div class="gtt">角色狀態</div><div class="gtab"><span class="on">裝備</span><span>時裝</span></div><div class="eqg" id="k-eq"></div></section>
 <section class="gw k-stw" aria-label="角色資料"><div class="gtt">角色資料</div><div id="k-st"></div></section>
@@ -455,7 +455,9 @@ function calc(){const P=kj(),J=JC[K.job],E=sums(P),T=x=>P.b[x]+E[x],w=wt(P);
   if(xl>0){if(X.add)pf+=Math.ceil(xl/3)*5/100;else{pf=Math.max(pf,(60+Math.ceil(xl/5)*5)/100);atk+=Math.floor(xl/3)}}
   r.max=Math.floor((mn*cf[1]+sb)*atk/100);r.min=Math.min(r.max,Math.floor((mn*cf[0]*.9*pf+sb)*atk/100));r.cf=cf;r.pf=pf;r.atk=atk}
  return r}
-function kRender(){const P=kj();$('k-job').value=K.job;eqRender();stRender()}
+function kRender(){kj();kJobs();eqRender();stRender()}
+// 職業頭像按鈕（同技能配點分頁，只列現行版有表攻資料的職業）
+function kJobs(){const V=DATA.jobs.filter(j=>j.v===1&&JC[j.k]);$('k-jobs').innerHTML=[...new Set(V.map(j=>j.c))].map(c=>`<div class="fam"><b>${c}</b><div>${V.filter(j=>j.c===c).map(j=>`<button type="button" class="job" data-k="${j.k}" aria-pressed="${j.k===K.job}">${DATA.img[j.f]?`<img src="${DATA.img[j.f]}" alt="">`:''}${esc(j.n)}</button>`).join('')}</div></div>`).join('')}
 function eqRender(){const P=kj(),r=calc(),pj=PROJ[wt(P)||JC[K.job].w[0]];SL.find(x=>x[0]==='proj')[1]=pj?PN[pj]:'飛鏢/箭矢';const cell=id=>{const sl=SL.find(x=>x[0]===id),e=P.eq[id],on=slotOn(id,P);return `<button type="button" class="slot ${id==='pendant2'?'lk':''} ${K.sel===id?'on':''}" data-s="${id}" ${on?'':'disabled'} aria-pressed="${K.sel===id}" aria-label="${sl[1]}${e&&on?'：'+esc(e.n):''}" title="${id==='pendant2'?'第二個項鍊欄要用項鍊欄位擴充券開通':''}"><small>${sl[1]}</small>${e&&on?`<b>${esc(e.n)}</b>`:''}</button>`};
  $('k-eq').innerHTML=GRID.map(g=>g==='W'?'<span class="cell w"></span>':g==='L'?'<span class="cell l"></span>':g[0]==='X'?`<span class="cell x"><small>${g.slice(1)}</small></span>`:cell(g)).join('');
  edRender();tbRender()}
@@ -483,6 +485,7 @@ function stRender(){const P=kj(),J=JC[K.job],r=calc(),tot=apTot(P.lv),rem=tot-ap
  <div class="gbar"><button type="button" id="k-rs">重置能力值</button><button type="button" id="k-hit">帶入命中計算</button></div>`}
 function kSet(){KS();eqRender();stRender()}
 $('pg-atk').addEventListener('click',e=>{const P=kj(),b=e.target.closest('button');if(!b)return;
+ if(b.classList.contains('job')){if(b.dataset.k!==K.job){K.job=b.dataset.k;if(!slotOn(K.sel,kj()))K.sel='weapon';kSet();kJobs()}return}
  if(b.dataset.s){K.sel=b.dataset.s;KS();eqRender();if(b.classList.contains('kn'))$('k-ed').scrollIntoView({behavior:'smooth',block:'nearest'});return}
  if(b.dataset.d){const k=b.dataset.k,d=+b.dataset.d,room=apTot(P.lv)-apUsed(P.b);const v=d<0?Math.max(4,P.b[k]+d):P.b[k]+Math.min(d,Math.max(0,room));if(v!==P.b[k]){P.b[k]=v;kSet()}return}
  if(b.id==='k-put'){P.eq[K.sel]={n:$('k-mn').value.trim()||SL.find(s=>s[0]===K.sel)[1],t:ktype(K.sel,P),st:{}};kSet()}
@@ -497,13 +500,11 @@ $('pg-atk').addEventListener('input',e=>{const P=kj(),t=e.target,v=parseInt(t.va
  if(t.id==='k-xl'){P.xl=isNaN(v)?null:Math.max(0,Math.min(JC[K.job].x.m,v));KS();keep(stRender,t.id);return}});
 function keep(f,id){const s=$(id).selectionStart;f();const n=$(id);n.focus();try{n.setSelectionRange(s,s)}catch(e){}}
 $('pg-atk').addEventListener('change',e=>{const P=kj(),t=e.target,v=parseInt(t.value,10);
- if(t.id==='k-job'){K.job=t.value;if(!slotOn(K.sel,kj()))K.sel='weapon';kSet();return}
  if(t.id==='k-five'){P.five=t.checked;KS();stRender();return}
  if(t.id==='k-mn'){const e2=P.eq[K.sel];if(e2){e2.n=t.value.trim()||SL.find(s=>s[0]===K.sel)[1];kSet()}return}
  if(t.id==='k-wt'){const e2=P.eq.weapon;if(e2){e2.t=t.value;if(P.eq.proj&&PROJ[wt(P)]!==P.eq.proj.t)delete P.eq.proj;kSet()}return}
  if(t.id==='k-lv'){P.lv=Math.max(1,Math.min(200,isNaN(v)?1:v));if(apUsed(P.b)>apTot(P.lv))toast('目前能力值超過這個等級可分配的點數，請調低或按重置');kSet();return}
  if(t.dataset.b){const k=t.dataset.b,o=P.b[k];let n=Math.max(4,isNaN(v)?4:v);n=Math.min(n,o+apTot(P.lv)-apUsed(P.b));P.b[k]=Math.max(4,n);kSet()}});
-$('k-job').innerHTML=[...new Set(DATA.jobs.filter(j=>j.v===1).map(j=>j.c))].map(c=>`<optgroup label="${c}">${DATA.jobs.filter(j=>j.v===1&&j.c===c&&JC[j.k]).map(j=>`<option value="${j.k}">${esc(j.n)}</option>`).join('')}</optgroup>`).join('');
 function page(){const h=location.hash,g={'#acc':'acc','#ev':'ev','#atk':'atk'}[h]||'sp';for(const k of ['sp','acc','atk','ev'])$('pg-'+k).hidden=k!==g;document.querySelectorAll('.pages a').forEach(x=>x.dataset.pg===g?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));if(g==='acc')accRender();if(g==='ev')evRender();if(g==='atk')kRender()}
 function evRender(){const now=Date.now();document.querySelectorAll('.evs').forEach(x=>{const s=Date.parse(x.dataset.s),e=Date.parse(x.dataset.e),d=Math.ceil((e-now)/864e5);let c='',t;if(now<s){c='pre';t='尚未開始'}else if(now>=e){c='end';t='已結束'}else{t=d<=1?'今天截止':`剩 ${d} 天`;if(d<=7)c='soon'}x.textContent=t;x.className='evs '+c;const r=x.closest('tr');if(r)r.classList.toggle('end',c==='end')})}
 $('pg-ev').onclick=e=>{const c=e.target.closest('.cp');if(c){const v=c.textContent;const ok=()=>toast(`已複製 ${v}`),f=()=>{const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);let k=false;try{k=document.execCommand('copy')}catch(x){}k?ok():toast('請長按序號手動複製')};try{navigator.clipboard.writeText(v).then(ok,f)}catch(x){f()}return}const r=e.target.closest('tr[data-ev]');if(!r)return;e.preventDefault();const d=$(r.dataset.ev);d.open=true;d.scrollIntoView({behavior:'smooth'})};
