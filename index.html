@@ -437,6 +437,7 @@ const KS=()=>{put('artale-atk',JSON.stringify(K))};
 const SA={a:'攻擊',m:'魔攻',s:'力量',d:'敏捷',i:'智力',l:'幸運',c:'命中'},TK=Object.keys(SA);
 const kj=()=>{const k=K.job;if(!K.per[k])K.per[k]={lv:50,b:{s:4,d:4,i:4,l:4},eq:{},ml:null,cx:{}};const P=K.per[k];if(!P.cx)P.cx={};if(!P.sx)P.sx={};  // sx＝三曜淬鍊「目前能力值」
  // 預設武器：每個職業只補一次（P.dw），之後卸下不會再自動裝回
+ if(P.eq.weapon&&WN[P.eq.weapon.t])P.eq.weapon.n=WN[P.eq.weapon.t];
  if(!P.dw){if(!P.eq.weapon){const w=DW[k]||JC[k].w[0];P.eq.weapon={n:WN[w],t:w,st:{}}}P.dw=1}
  if(P.xa||P.xm){if(P.xa)P.cx.a=(P.cx.a||0)+P.xa;if(P.xm)P.cx.m=(P.cx.m||0)+P.xm}delete P.xa;delete P.xm;return P};
 const apTot=lv=>(lv-1)*5+9,apUsed=b=>['s','d','i','l'].reduce((a,x)=>a+b[x]-4,0);
@@ -466,12 +467,12 @@ function eqRender(){const P=kj(),r=calc(),pj=PROJ[wt(P)||JC[K.job].w[0]];SL.find
  edRender();tbRender()}
 function ktype(id,P){const J=JC[K.job];return id==='weapon'?($('k-wt')?$('k-wt').value:J.w[0]):id==='proj'?PROJ[wt(P)||J.w[0]]:SL.find(s=>s[0]===id)[2].split(' ')[0]}
 function edRender(){const P=kj(),id=K.sel,lab=SL.find(s=>s[0]===id)[1];if(!slotOn(id,P)){$('k-ed').innerHTML=`<h4>${lab}</h4><p class="mi">${id==='proj'?'這個職業的武器不用飛鏢、子彈或箭矢。':'目前的武器或套服讓這格無法裝備。'}</p>`;return}
- {const e=P.eq[id],J=JC[K.job];$('k-ed').innerHTML=`<h4>${lab}</h4><p class="kst">請自填這格的名稱${id==='weapon'?'並選武器種類（決定武器係數）':''}，屬性在下方「全部裝備屬性」表輸入。</p><div class="row"><input type="search" id="k-mn" placeholder="${lab}名稱（可留空）" value="${esc(e?e.n:'')}" maxlength="20" autocomplete="off" aria-label="${lab}名稱">${id==='weapon'?`<select id="k-wt" aria-label="武器種類" style="width:auto">${J.w.map(w=>`<option value="${w}" ${e&&e.t===w?'selected':''}>${WN[w]}</option>`).join('')}</select>`:''}${e?'<button type="button" id="k-off">卸下</button>':'<button type="button" id="k-put">裝上</button>'}</div>`}}
+ {const e=P.eq[id],J=JC[K.job];$('k-ed').innerHTML=`<h4>${lab}</h4><p class="kst">${id==='weapon'?'選武器種類（決定武器係數）':'請自填這格的名稱'}，屬性在下方「全部裝備屬性」表輸入。</p><div class="row">${id==='weapon'?'':`<input type="search" id="k-mn" placeholder="${lab}名稱（可留空）" value="${esc(e?e.n:'')}" maxlength="20" autocomplete="off" aria-label="${lab}名稱">`}${id==='weapon'?`<select id="k-wt" aria-label="武器種類" style="flex:1">${J.w.map(w=>`<option value="${w}" ${e&&e.t===w?'selected':''}>${WN[w]}</option>`).join('')}</select>`:''}${e?'<button type="button" id="k-off">卸下</button>':'<button type="button" id="k-put">裝上</button>'}</div>`}}
 function tbRender(){const P=kj(),E=sums(P),rows=SL.filter(([id])=>P.eq[id]&&slotOn(id,P)).sort((a,b)=>(b[0]==='weapon')-(a[0]==='weapon'));  // 武器排第一
  const cellIn=(q,k,v,t,lab)=>`<td><input data-q="${q}" data-k="${k}" type="number" inputmode="numeric" value="${v??''}" placeholder="0" class="${+v?'has':''}"${t?` title="${t}"`:''} aria-label="${lab} ${SN[k]}"></td>`;
  $('k-tb').innerHTML=`<h4>全部裝備屬性</h4><p class="kst">每件裝備一排，照遊戲內裝備資訊填；點裝備名稱可在上方改名或卸下。合計＝裝備＋自填，直接算進角色資料。</p><div class="tw"><table class="kt"><thead><tr><th scope="col">欄位／裝備</th>${TK.map(k=>`<th scope="col" title="${SN[k]}">${SA[k]}</th>`).join('')}</tr></thead><tbody>`
  +(rows.length?'':`<tr><th colspan="${TK.length+1}" style="position:static;max-width:none;font-weight:400;color:#6b7a89">尚未裝備，點左邊裝備格開始。</th></tr>`)
- +rows.map(([id,lab])=>{const e=P.eq[id];return `<tr class="${K.sel===id?'on':''}" data-row="${id}"><th scope="row"><button type="button" class="kn" data-s="${id}"><small>${lab}${id==='weapon'&&WN[e.t]?`（${WN[e.t]}）`:''}</small>${esc(e.n)}</button></th>${TK.map(k=>cellIn(id,k,e.st[k],'',esc(e.n))).join('')}</tr>`}).join('')
+ +rows.map(([id,lab])=>{const e=P.eq[id];return `<tr class="${K.sel===id?'on':''}" data-row="${id}"><th scope="row"><button type="button" class="kn" data-s="${id}"><small>${lab}</small>${esc(e.n)}</button></th>${TK.map(k=>cellIn(id,k,e.st[k],'',esc(e.n))).join('')}</tr>`}).join('')
  +`<tr class="cx"><th scope="row">自填屬性<small>其他加成（技能除外）</small></th>${TK.map(k=>cellIn('cx',k,P.cx[k],'','自填')).join('')}</tr><tr class="cx"><th scope="row">三曜淬鍊<small>「攻擊星曜」</small></th>${TK.map(k=>cellIn('sx',k,P.sx[k],'','三曜淬鍊')).join('')}</tr></tbody><tfoot><tr><th scope="row">合計</th>${TK.map(k=>`<td id="kt-${k}" class="${E[k]?'':'z'}">${E[k]}</td>`).join('')}</tr></tfoot></table></div>`}
 function totR(){const P=kj(),E=sums(P);TK.forEach(k=>{const c=$('kt-'+k);c.textContent=E[k];c.classList.toggle('z',!E[k])})}
 function stRender(){const P=kj(),J=JC[K.job],r=calc(),tot=apTot(P.lv),rem=tot-apUsed(P.b),w=wt(P),jn=DATA.jobs.find(j=>j.k===K.job).n;
@@ -491,7 +492,7 @@ $('pg-atk').addEventListener('click',e=>{const P=kj(),b=e.target.closest('button
  if(b.classList.contains('job')){if(b.dataset.k!==K.job){K.job=b.dataset.k;if(!slotOn(K.sel,kj()))K.sel='weapon';kSet();kJobs()}return}
  if(b.dataset.s){K.sel=b.dataset.s;KS();eqRender();if(b.classList.contains('kn'))$('k-ed').scrollIntoView({behavior:'smooth',block:'nearest'});return}
  if(b.dataset.d){const k=b.dataset.k,d=+b.dataset.d,room=apTot(P.lv)-apUsed(P.b);const v=d<0?Math.max(4,P.b[k]+d):P.b[k]+Math.min(d,Math.max(0,room));if(v!==P.b[k]){P.b[k]=v;kSet()}return}
- if(b.id==='k-put'){P.eq[K.sel]={n:$('k-mn').value.trim()||SL.find(s=>s[0]===K.sel)[1],t:ktype(K.sel,P),st:{}};kSet()}
+ if(b.id==='k-put'){P.eq[K.sel]={n:K.sel==='weapon'?WN[ktype('weapon',P)]:$('k-mn').value.trim()||SL.find(s=>s[0]===K.sel)[1],t:ktype(K.sel,P),st:{}};kSet()}
  else if(b.id==='k-off'){delete P.eq[K.sel];kSet()}
  else if(b.id==='k-rs'){P.b={s:4,d:4,i:4,l:4};kSet()}
  else if(b.id==='k-hit'){const r=calc(),M=JC[K.job].c===2;AC.t=M?'m':'p';AC.lv=P.lv;if(M){AC.int=r.T('i');AC.luk=r.T('l')}else AC.acc=r.acc;put('artale-acc',JSON.stringify(AC));location.hash='#acc';toast(M?'已帶入等級、智力、幸運':'已帶入等級與命中')}});
@@ -505,7 +506,7 @@ function keep(f,id){const s=$(id).selectionStart;f();const n=$(id);n.focus();try
 $('pg-atk').addEventListener('change',e=>{const P=kj(),t=e.target,v=parseInt(t.value,10);
  if(t.id==='k-five'){P.five=t.checked;KS();stRender();return}
  if(t.id==='k-mn'){const e2=P.eq[K.sel];if(e2){e2.n=t.value.trim()||SL.find(s=>s[0]===K.sel)[1];kSet()}return}
- if(t.id==='k-wt'){const e2=P.eq.weapon;if(e2){e2.t=t.value;if(P.eq.proj&&PROJ[wt(P)]!==P.eq.proj.t)delete P.eq.proj;kSet()}return}
+ if(t.id==='k-wt'){const e2=P.eq.weapon;if(e2){e2.t=t.value;e2.n=WN[t.value];if(P.eq.proj&&PROJ[wt(P)]!==P.eq.proj.t)delete P.eq.proj;kSet()}return}
  if(t.id==='k-lv'){P.lv=Math.max(1,Math.min(200,isNaN(v)?1:v));if(apUsed(P.b)>apTot(P.lv))toast('目前能力值超過這個等級可分配的點數，請調低或按重置');kSet();return}
  if(t.dataset.b){const k=t.dataset.b,o=P.b[k];let n=Math.max(4,isNaN(v)?4:v);n=Math.min(n,o+apTot(P.lv)-apUsed(P.b));P.b[k]=Math.max(4,n);kSet()}});
 function page(){const h=location.hash,g={'#acc':'acc','#ev':'ev','#atk':'atk'}[h]||'sp';for(const k of ['sp','acc','atk','ev'])$('pg-'+k).hidden=k!==g;document.querySelectorAll('.pages a').forEach(x=>x.dataset.pg===g?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));if(g==='acc')accRender();if(g==='ev')evRender();if(g==='atk')kRender()}
